@@ -1,6 +1,29 @@
 # Folio — личная библиотека книг для Windows
 
+<p align="center">
+  <img src="screenshots/hero.png" alt="Folio — личная библиотека книг для Windows" width="100%">
+</p>
+
 Folio — настольное приложение для домашней библиотеки: каталог книг и комиксов, книжная полка, серии, коллекции, учёт прочитанного, статистика, экспорт и резервные копии. Программа работает локально: библиотека и настройки хранятся на вашем компьютере, регистрация и облачная учётная запись не нужны.
+
+## Скриншоты
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/dashboard.png" alt="Главная страница Folio" width="100%"></td>
+    <td width="50%"><img src="screenshots/library.png" alt="Каталог книг в Folio" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/shelf.png" alt="Книжная полка Folio" width="100%"></td>
+    <td width="50%"><img src="screenshots/typography.png" alt="Настройка шрифта и размера текста в Folio" width="100%"></td>
+  </tr>
+</table>
+
+### Восемь тем оформления
+
+<p align="center">
+  <img src="screenshots/themes-collage.png" alt="Восемь тем оформления Folio: тёплая, светлая, тёмная, лесная, океан, сепия, бордо и луговая" width="100%">
+</p>
 
 ## Возможности
 
