@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ru" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b09">
+  <title>Folio — личная библиотека книг для Windows</title>
+  <meta name="description" content="Folio — личная библиотека книг для Windows: каталог, обложки, серии, коллекции, прогресс чтения, атмосферная книжная полка, восемь тем и свой шрифт. Данные хранятся локально.">
+  <meta property="og:title" content="Folio — личная библиотека книг для Windows">
+  <meta property="og:description" content="Книги, комиксы, серии и коллекции в одном красивом пространстве. Скачать для Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og.png">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic,latin" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Folio — на главную">
+        <img src="assets/img/logo.png" width="44" height="44" alt="">
+        <span>Folio</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#showcase">Интерфейс</a>
+        <a href="#themes">Темы</a>
+        <a href="#privacy">Данные</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-small header-download" href="https://github.com/MITTORY/Folio/releases/latest" target="_blank" rel="noopener">
+          Скачать <span class="btn-arrow">↗</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+    <a href="#features">Возможности</a>
+    <a href="#showcase">Интерфейс</a>
+    <a href="#themes">Темы</a>
+    <a href="#privacy">Данные</a>
+    <a href="#faq">Вопросы</a>
+    <a class="btn btn-primary" href="https://github.com/MITTORY/Folio/releases/latest" target="_blank" rel="noopener">Скачать для Windows <span class="btn-arrow">↗</span></a>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal">Личная библиотека · Windows 10/11</div>
+          <h1 class="hero-title reveal" style="--delay:.06s">Твоя библиотека.<br><span class="accent">Твои правила.</span></h1>
+          <p class="hero-lead reveal" style="--delay:.12s">Folio собирает книги, комиксы, серии и коллекции в одном красивом пространстве — с атмосферной полкой и полным порядком в чтении.</p>
+          <div class="hero-actions reveal" style="--delay:.18s">
+            <a class="btn btn-primary btn-large" href="https://github.com/MITTORY/Folio/releases/latest" target="_blank" rel="noopener">Скачать для Windows <span class="btn-arrow">↓</span></a>
+            <a class="btn btn-ghost btn-large" href="#features">Смотреть возможности</a>
+          </div>
+          <div class="hero-meta reveal" style="--delay:.24s">
+            <span><i class="dot"></i>Без регистрации</span>
+            <span><i class="dot"></i>Данные локально</span>
+            <span><i class="dot"></i>Резервные копии</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="--delay:.18s" id="heroVisual">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <div class="float-card float-top" aria-hidden="true">
+            <span class="float-icon">✦</span>
+            <span><b>8 тем</b><small>оформления</small></span>
+          </div>
+          <div class="float-card float-bottom" aria-hidden="true">
+            <span class="float-icon">✓</span>
+            <span><b>Данные — локально</b><small>без облака</small></span>
+          </div>
+          <div class="app-frame" id="heroFrame">
+            <div class="frame-top">
+              <span class="frame-dots"><i></i><i></i><i></i></span>
+              <span class="frame-title">FOLIO <b>·</b> ГЛАВНАЯ</span>
+              <span class="frame-win">WINDOWS</span>
+            </div>
+            <div class="frame-screen">
+              <img src="assets/img/dashboard.webp" alt="Главная страница Folio с обзором библиотеки" width="1440" height="960">
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#stats" aria-label="Листайте вниз"><span>Листайте, чтобы узнать больше</span><i></i></a>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Folio в цифрах">
+      <div class="container stats-grid">
+        <div class="stat reveal">
+          <div class="stat-number"><span data-count="8">8</span></div>
+          <div class="stat-label">тем оформления</div>
+          <p>От тёплого угля до летнего луга</p>
+        </div>
+        <div class="stat reveal" style="--delay:.07s">
+          <div class="stat-number"><span data-count="4">4</span></div>
+          <div class="stat-label">типа подсветки</div>
+          <p>Лампы, LED, споты и неон</p>
+        </div>
+        <div class="stat reveal" style="--delay:.14s">
+          <div class="stat-number"><span data-count="3">3</span></div>
+          <div class="stat-label">механизма прокрутки</div>
+          <p>Шестерни, верёвка, лестница</p>
+        </div>
+        <div class="stat reveal" style="--delay:.21s">
+          <div class="stat-number"><span data-count="100">100</span><small>%</small></div>
+          <div class="stat-label">данных — локально</div>
+          <p>Библиотека хранится у вас</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow reveal">Возможности</div>
+            <h2 class="section-title reveal" style="--delay:.05s">Всё для вашей<br><span class="accent">личной библиотеки.</span></h2>
+          </div>
+          <p class="section-lead reveal" style="--delay:.12s">Каталог, чтение и порядок в данных — в одном приложении, которое приятно открывать каждый день.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card feature-catalog span-7 reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7-.7 5.3-.2 8 1.4v12c-2.7-1.6-5.3-2.1-8-1.4z"/><path d="M20 5.5c-2.7-.7-5.3-.2-8 1.4v12c2.7-1.6 5.3-2.1 8-1.4z"/></svg>
+            </div>
+            <h3>Каталог, который<br>приятно открывать</h3>
+            <p>Обложки, авторы, серии, жанры, оценки и статусы — всё собрано в одном красивом каталоге с карточками и списком.</p>
+            <div class="chips"><span>Карточки и список</span><span>Поиск и фильтры</span><span>Серии и коллекции</span></div>
+            <div class="book-art" aria-hidden="true"><i class="book b1"></i><i class="book b2"></i><i class="book b3"></i></div>
+          </article>
+
+          <article class="feature-card feature-shelf span-5 reveal" style="--delay:.08s">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17M3.5 16h17M6 8.5V16M9.5 8.5V16M13.5 8.5V16M17.5 8.5V16"/></svg>
+            </div>
+            <h3>Атмосферная<br>книжная полка</h3>
+            <p>Объёмные книги, корешки, живой свет и плавная прокрутка. Библиотека выглядит так, как её хочется рассматривать.</p>
+            <div class="shelf-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>
+          </article>
+
+          <article class="feature-card span-4 reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>
+            </div>
+            <h3>Серии и коллекции</h3>
+            <p>Порядок в циклах, тематические подборки, прогресс чтения и быстрый поиск любимых историй.</p>
+          </article>
+
+          <article class="feature-card span-4 reveal" style="--delay:.07s">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v12.5H8.5A3.5 3.5 0 0 1 5 16V5.5A1 1 0 0 1 6 4.5z"/><path d="M8.5 20a3.5 3.5 0 0 1 0-7H18"/></svg>
+            </div>
+            <h3>Чтение в вашем ритме</h3>
+            <p>Статусы, страницы, оценки, избранное, «Читать позже», статистика и журнал — всё под рукой.</p>
+          </article>
+
+          <article class="feature-card span-4 reveal" style="--delay:.14s">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 11 5h2l6 14M7.5 14.5h9"/></svg>
+            </div>
+            <h3>Шрифт и настроение</h3>
+            <p>Восемь тем, выбор шрифта, размер текста и заголовков. Интерфейс подстраивается под вас.</p>
+          </article>
+
+          <article class="feature-card feature-data span-12 reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.4-3 8.1-8 9.5-5-1.4-8-5.1-8-9.5V6z"/><path d="m8.7 12 2.3 2.3 4.4-4.6"/></svg>
+            </div>
+            <div>
+              <h3>Спокойствие о данных</h3>
+              <p>Библиотека и настройки хранятся на вашем компьютере. Резервные копии, папка данных на выбор и импорт/экспорт — без облака и регистрации.</p>
+            </div>
+            <div class="chips"><span>Резервные копии</span><span>Импорт и экспорт</span><span>Своя папка данных</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow reveal">Интерфейс</div>
+            <h2 class="section-title reveal" style="--delay:.05s">Красиво. Понятно.<br><span class="accent">По-вашему.</span></h2>
+          </div>
+          <p class="section-lead reveal" style="--delay:.12s">Пролистайте разделы Folio. Каждый экран создан для того, чтобы любимые книги были ближе.</p>
+        </div>
+
+        <div class="showcase-layout reveal">
+          <div class="showcase-panel">
+            <div class="showcase-tabs" role="tablist" aria-label="Разделы Folio">
+              <button class="showcase-tab is-active" id="tab-home" role="tab" aria-selected="true" aria-controls="showcasePanel" data-tab="home" tabindex="0"><span class="tab-num">01</span><span class="tab-line"></span><span>Главная</span></button>
+              <button class="showcase-tab" id="tab-library" role="tab" aria-selected="false" aria-controls="showcasePanel" data-tab="library" tabindex="-1"><span class="tab-num">02</span><span class="tab-line"></span><span>Библиотека</span></button>
+              <button class="showcase-tab" id="tab-shelf" role="tab" aria-selected="false" aria-controls="showcasePanel" data-tab="shelf" tabindex="-1"><span class="tab-num">03</span><span class="tab-line"></span><span>Книжная полка</span></button>
+              <button class="showcase-tab" id="tab-typography" role="tab" aria-selected="false" aria-controls="showcasePanel" data-tab="typography" tabindex="-1"><span class="tab-num">04</span><span class="tab-line"></span><span>Шрифт и текст</span></button>
+            </div>
+            <div class="showcase-copy" id="showcasePanel" role="tabpanel" aria-live="polite">
+              <div class="mini-label" id="showcaseKicker">01 · Главная</div>
+              <h3 id="showcaseTitle">Всё важное — на одном экране</h3>
+              <p id="showcaseDesc">Любимая библиотека встречает вас сводкой: сколько книг, что читаете сейчас, сколько уже прочитано и что ждёт в избранном.</p>
+              <ul class="showcase-bullets" id="showcaseBullets">
+                <li>Обзор библиотеки и прогресса</li>
+                <li>Продолжить чтение с нужной страницы</li>
+                <li>Быстрые переходы к коллекциям</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <div class="showcase-top"><span class="frame-dots"><i></i><i></i><i></i></span><span id="showcaseWindowTitle">FOLIO · ГЛАВНАЯ</span></div>
+            <div class="showcase-screen">
+              <img class="showcase-slide is-active" data-slide="home" src="assets/img/dashboard.webp" alt="Главная страница Folio" width="1440" height="960">
+              <img class="showcase-slide" data-slide="library" src="assets/img/library.webp" alt="Каталог книг в Folio" width="1440" height="960">
+              <img class="showcase-slide" data-slide="shelf" src="assets/img/shelf.webp" alt="Книжная полка Folio с подсветкой" width="1440" height="960">
+              <img class="showcase-slide" data-slide="typography" src="assets/img/typography.webp" alt="Настройка шрифта и размера текста в Folio" width="1440" height="842">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section themes" id="themes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow reveal">Оформление</div>
+            <h2 class="section-title reveal" style="--delay:.05s">Один Folio —<br><span class="accent">восемь характеров.</span></h2>
+          </div>
+          <p class="section-lead reveal" style="--delay:.12s">Нажмите на тему — и весь сайт, как и Folio, мгновенно изменит настроение. От тёплого угля до летнего луга.</p>
+        </div>
+
+        <div class="themes-layout reveal">
+          <div class="theme-selector">
+            <div class="theme-list" role="radiogroup" aria-label="Тема оформления Folio">
+              <button class="theme-chip is-active" type="button" role="radio" aria-checked="true" data-theme="warm" style="--tb:#0D0B09;--ta:#E0A458"><i class="swatch"></i>Тёплая</button>
+              <button class="theme-chip" type="button" role="radio" aria-checked="false" data-theme="light" style="--tb:#F6F1E7;--ta:#A8631C"><i class="swatch"></i>Светлая</button>
+              <button class="theme-chip" type="button" role="radio" aria-checked="false" data-theme="dark" style="--tb:#0B0B0D;--ta:#9FB4C9"><i class="swatch"></i>Тёмная</button>
+              <button class="theme-chip" type="button" role="radio" aria-checked="false" data-theme="forest" style="--tb:#08100C;--ta:#9BC3A2"><i class="swatch"></i>Лесная</button>
+              <button class="theme-chip" type="button" role="radio" aria-checked="false" data-theme="ocean" style="--tb:#080D14;--ta:#5BC8D8"><i class="swatch"></i>Океан</button>
+              <button class="theme-chip" type="button" role="radio" aria-checked="false" data-theme="sepia" style="--tb:#F2E8D5;--ta:#9A5B2E"><i class="swatch"></i>Сепия</button>
+              <button class="theme-chip" type="button" role="radio" aria-checked="false" data-theme="burgundy" style="--tb:#140A0F;--ta:#E39AA9"><i class="swatch"></i>Бордо</button>
+              <button class="theme-chip" type="button" role="radio" aria-checked="false" data-theme="meadow" style="--tb:#F4F1DD;--ta:#627B35"><i class="swatch"></i>Луговая</button>
+            </div>
+            <div class="theme-extra">
+              <span>✦</span>
+              <p>Текстуры, орнаменты<br>и выбор шрифта</p>
+            </div>
+          </div>
+
+          <div class="theme-preview-wrap">
+            <div class="theme-preview">
+              <div class="theme-preview-top"><span class="frame-dots"><i></i><i></i><i></i></span><span>FOLIO · ТЕМА ОФОРМЛЕНИЯ</span></div>
+              <img id="themePreview" src="assets/img/themes/warm.webp" alt="Тема оформления «Тёплая»" width="1440" height="960">
+            </div>
+            <div class="theme-caption">
+              <div><div class="mini-label">Тема</div><h3 id="themeName">Тёплая</h3></div>
+              <p id="themeDesc">Тёплый уголь и латунь — фирменная тема Folio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section privacy" id="privacy">
+      <div class="container">
+        <div class="privacy-layout">
+          <div class="privacy-intro">
+            <div class="eyebrow reveal">Приватность</div>
+            <h2 class="section-title reveal" style="--delay:.05s">Ваши книги.<br><span class="accent">Ваши данные.</span></h2>
+            <p class="section-lead reveal" style="--delay:.12s">Folio работает локально. Библиотека, обложки и настройки остаются на вашем компьютере — без регистрации, профилей и облака.</p>
+            <div class="privacy-badge reveal" style="--delay:.18s"><span class="privacy-pulse"></span><span>Локально · Без облака · Без регистрации</span></div>
+          </div>
+          <div class="privacy-cards">
+            <article class="privacy-card reveal">
+              <div class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.4-3 8.1-8 9.5-5-1.4-8-5.1-8-9.5V6z"/><path d="m8.7 12 2.3 2.3 4.4-4.6"/></svg></div>
+              <div><h3>Данные остаются у вас</h3><p>Библиотека и настройки хранятся локально. Папку данных можно перенести в удобное место.</p></div>
+            </article>
+            <article class="privacy-card reveal" style="--delay:.08s">
+              <div class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/><path d="M12 8v4l2.5 1.5"/></svg></div>
+              <div><h3>Резервные копии</h3><p>Ручные, автоматические и страховочные копии. Восстановление в пару кликов.</p></div>
+            </article>
+            <article class="privacy-card reveal" style="--delay:.16s">
+              <div class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l3 3-3 3H7M17 17H6l-3-3 3-3h11"/></svg></div>
+              <div><h3>Импорт и экспорт</h3><p>JSON, CSV, XLSX, HTML и TXT. Ваша библиотека всегда под вашим контролем.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <div class="eyebrow reveal">Вопросы</div>
+          <h2 class="section-title reveal" style="--delay:.05s">Коротко<br><span class="accent">о важном.</span></h2>
+          <p class="section-lead reveal" style="--delay:.12s">Всё, что стоит знать перед установкой Folio.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>Нужна ли регистрация?</summary>
+            <div class="faq-answer">Нет. Folio работает без учётной записи и облака. Библиотека и настройки хранятся на вашем компьютере.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Где хранятся книги и настройки?</summary>
+            <div class="faq-answer">По умолчанию — в папке <code>%LOCALAPPDATA%\Folio</code>. Перенести данные можно в разделе «Настройки → Данные → Хранилище».</div>
+          </details>
+          <details class="faq-item">
+            <summary>Работает ли Folio без интернета?</summary>
+            <div class="faq-answer">Основные функции работают без подключения к сети. Интернет нужен для проверки обновлений и загрузки данных по ссылкам.</div>
+          </details>
+          <details class="faq-item">
+            <summary>На каких системах работает Folio?</summary>
+            <div class="faq-answer">На Windows 10 и Windows 11. Приложению нужен .NET Framework 4.8.1 — если его нет, установщик предложит установить его автоматически.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Как установить Folio?</summary>
+            <div class="faq-answer">Скачайте установщик <code>Folio-Setup-*.exe</code> в разделе <a href="https://github.com/MITTORY/Folio/releases/latest" target="_blank" rel="noopener">Releases</a>, запустите его и следуйте подсказкам. Установка не требует прав администратора.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли сохранить библиотеку на будущее?</summary>
+            <div class="faq-answer">Да. В разделе «Настройки → Данные → Резервные копии» можно создавать полные копии, включать автоматические копии и восстанавливать данные. Перед восстановлением Folio создаёт страховочную копию.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download" id="download">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="download-glow" aria-hidden="true"></div>
+          <img class="download-logo" src="assets/img/logo.png" width="84" height="84" alt="">
+          <div class="eyebrow">Начните сегодня</div>
+          <h2 class="section-title">Твоя библиотека<br><span class="accent">ждёт знакомства.</span></h2>
+          <p>Скачайте Folio для Windows и соберите любимые книги в одном красивом пространстве.</p>
+          <div class="download-actions">
+            <a class="btn btn-primary btn-large" href="https://github.com/MITTORY/Folio/releases/latest" target="_blank" rel="noopener">Скачать для Windows <span class="btn-arrow">↗</span></a>
+          </div>
+          <div class="download-meta"><span>Windows 10 / 11</span><i></i><span>.NET Framework 4.8.1</span><i></i><span>Данные локально</span></div>
+          <a class="download-url" href="https://github.com/MITTORY/Folio/releases/latest" target="_blank" rel="noopener">github.com/MITTORY/Folio/releases/latest</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-small" href="#top"><img src="assets/img/logo.png" width="34" height="34" alt=""><span>Folio</span></a>
+      <p>© 2026 Folio. Личная библиотека книг для Windows.</p>
+      <nav aria-label="Ссылки Folio">
+        <a href="https://github.com/MITTORY/Folio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/MITTORY/Folio/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/MITTORY/Folio/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/MITTORY/Folio/blob/main/LICENSE.md" target="_blank" rel="noopener">Лицензия</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
