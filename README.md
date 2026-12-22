@@ -1,6 +1,10 @@
 # Folio — личная библиотека книг для Windows
 
 <p align="center">
+  <a href="https://mittory.github.io/Folio/"><b>Открыть сайт Folio →</b></a>
+</p>
+
+<p align="center">
   <img src="screenshots/hero.png" alt="Folio — личная библиотека книг для Windows" width="100%">
 </p>
 
