@@ -167,19 +167,36 @@
 
   // ---------- Theme switcher ----------
   const themes = {
-    warm: { name: "Тёплая", desc: "Тёплый уголь и латунь — фирменная тема Folio. На полке — янтарное дерево под тёплыми лампами.", color: "#0d0b09" },
-    light: { name: "Светлая", desc: "Пергамент, тёмные чернила и медный акцент. Светлая полка — мягкий беж, дуб и золотой свет.", color: "#f6f1e7" },
-    dark: { name: "Тёмная", desc: "Нейтральный графит и холодный серебристый акцент. Полка — графитовые стены и прохладное дерево.", color: "#0b0b0d" },
-    forest: { name: "Лесная", desc: "Глубокий зелёный с шалфейным акцентом. Полка — тёмная зелень и светлое дерево.", color: "#08100c" },
-    ocean: { name: "Океан", desc: "Тёмно-синяя глубина и бирюзовый акцент. Полка — морской синий и прохладное дерево.", color: "#080d14" },
-    sepia: { name: "Сепия", desc: "Тёплая бумага, кофейные чернила и бронзовый акцент. Полка — мягкий бежево-коричневый градиент.", color: "#f2e8d5" },
-    burgundy: { name: "Бордо", desc: "Глубокое вино, пыльная роза и мягкое золото. Полка — винно-бордовая ниша и розоватое дерево.", color: "#140a0f" },
-    meadow: { name: "Луговая", desc: "Светлый луг: молодой шалфей, клевер и тёплый воздух. Полка — светлый шалфей и мягкое дерево.", color: "#f4f1dd" }
+    warm: { name: "Тёплая", desc: "Тёплый уголь и латунь — фирменная тема Folio.", color: "#0d0b09" },
+    light: { name: "Светлая", desc: "Пергамент, тёмные чернила и медный акцент. Лучше для дневного света.", color: "#f6f1e7" },
+    dark: { name: "Тёмная", desc: "Нейтральный графит и холодный серебристый акцент.", color: "#0b0b0d" },
+    forest: { name: "Лесная", desc: "Глубокий зелёный с шалфейным акцентом — спокойное чтение.", color: "#08100c" },
+    ocean: { name: "Океан", desc: "Тёмно-синяя глубина и бирюзовый акцент.", color: "#080d14" },
+    sepia: { name: "Сепия", desc: "Тёплая бумага, кофейные чернила и бронзовый акцент.", color: "#f2e8d5" },
+    burgundy: { name: "Бордо", desc: "Глубокое вино, пыльная роза и мягкое золото — для вечернего чтения.", color: "#140a0f" },
+    meadow: { name: "Луговая", desc: "Светлый луг: молодой шалфей, клевер и тёплый воздух.", color: "#f4f1dd" }
   };
   const themeButtons = $$(".theme-chip");
   const themePreview = $("#themePreview");
+  const heroScreenshot = $("#heroScreenshot");
   const themeMeta = $('meta[name="theme-color"]');
   let activeTheme = "warm";
+
+  function screenshotForTheme(theme, shot) {
+    const file = shot === "home" ? "dashboard" : shot;
+    return "assets/img/screens/" + theme + "/" + file + ".webp";
+  }
+
+  function updateInterfaceScreens(theme) {
+    if (heroScreenshot) {
+      heroScreenshot.src = screenshotForTheme(theme, "home");
+      heroScreenshot.alt = "Главная страница Folio — тема «" + themes[theme].name + "»";
+    }
+    showcaseSlides.forEach((img) => {
+      const shot = img.dataset.slide;
+      img.src = screenshotForTheme(theme, shot);
+    });
+  }
 
   function applyTheme(name, updateAddress = true) {
     if (!themes[name]) return;
@@ -191,9 +208,10 @@
       button.setAttribute("aria-checked", String(on));
     });
     if (themePreview) {
-      themePreview.src = "assets/img/themes/" + name + ".webp";
-      themePreview.alt = "Тема оформления «" + themes[name].name + "» — страница «Полка»";
+      themePreview.src = screenshotForTheme(name, "home");
+      themePreview.alt = "Тема оформления «" + themes[name].name + "»";
     }
+    updateInterfaceScreens(name);
     const nameEl = $("#themeName");
     const descEl = $("#themeDesc");
     if (nameEl) nameEl.textContent = themes[name].name;
@@ -209,7 +227,7 @@
     button.addEventListener("click", () => applyTheme(button.dataset.theme));
   });
   const initialTheme = new URLSearchParams(window.location.search).get("theme");
-  if (initialTheme && themes[initialTheme]) applyTheme(initialTheme, false);
+  applyTheme(initialTheme && themes[initialTheme] ? initialTheme : activeTheme, false);
 
   // ---------- Pointer light, tilt, feature shine ----------
   if (canHover && !reduceMotion) {
